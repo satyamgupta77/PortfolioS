@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/ui/Navbar";
 import SmoothScroll from "@/components/ui/SmoothScroll";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 const playfair = Playfair_Display({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -27,6 +29,20 @@ export default function RootLayout({
             {children}
           </main>
         </SmoothScroll>
+        <SpeedInsights />
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-1W0TNBKB4Z"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'G-1W0TNBKB4Z');
+          `}
+        </Script>
       </body>
     </html>
   );
