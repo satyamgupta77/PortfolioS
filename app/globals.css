@@ -13,27 +13,29 @@ body {
       rgb(var(--background-end-rgb))) rgb(var(--background-start-rgb));
 }
 
-html.lenis {
-  height: auto;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
 }
 
-.lenis.lenis-smooth {
-  scroll-behavior: auto;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out;
 }
 
-.lenis.lenis-stopped {
-  overflow: hidden;
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
-.lenis.lenis-scrolling iframe {
-  pointer-events: none;
-}
-
-/* Custom Scrollbar for non-lenis or fallback */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
