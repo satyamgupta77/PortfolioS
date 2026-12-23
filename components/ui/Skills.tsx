@@ -12,7 +12,6 @@ gsap.registerPlugin(ScrollTrigger);
 export default function Skills() {
     const containerRef = useRef(null);
     const headingRef = useRef(null);
-    const skillRefs = useRef<(HTMLDivElement | null)[]>([]);
 
     useGSAP(() => {
         gsap.from(headingRef.current, {
@@ -48,15 +47,15 @@ export default function Skills() {
         <section ref={containerRef} id="skills" className="py-20 bg-zinc-900/50 backdrop-blur-sm">
             <div className="max-w-6xl mx-auto px-6">
                 <h2 ref={headingRef} className="text-4xl md:text-6xl font-bold mb-16 text-center">
-                    Skills & <span className="text-cyan-400">Arsenals</span>
+                    Skills & <span className="text-cyan-400">Tools</span>
                 </h2>
 
                 <div className="flex flex-col gap-10">
                     <div className="marquee-container">
-                        <Marquee items={portfolioData.skills.map(s => s.name)} direction="left" speed={25} />
+                        <Marquee items={portfolioData.skills} direction="left" speed={25} />
                     </div>
                     <div className="marquee-container">
-                        <Marquee items={portfolioData.skills.map(s => s.name)} direction="right" speed={30} />
+                        <Marquee items={portfolioData.skills} direction="right" speed={30} />
                     </div>
                 </div>
             </div>

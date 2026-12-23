@@ -24,9 +24,9 @@ export default function Experience() {
             duration: 1.2
         });
 
-        const cards = gsap.utils.toArray(".exp-card");
+        const cards = gsap.utils.toArray<HTMLElement>(".exp-card");
 
-        cards.forEach((card: any) => {
+        cards.forEach((card) => {
             gsap.from(card, {
                 scrollTrigger: {
                     trigger: card,

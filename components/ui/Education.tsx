@@ -24,8 +24,8 @@ export default function Education() {
             duration: 1.2
         });
 
-        const items = gsap.utils.toArray(".edu-item");
-        items.forEach((item: any, i) => {
+        const items = gsap.utils.toArray<HTMLElement>(".edu-item");
+        items.forEach((item, i) => {
             gsap.from(item, {
                 scrollTrigger: {
                     trigger: item,

@@ -3,23 +3,22 @@
 import { useState, useRef, useEffect } from "react";
 import { MessageCircle, X, Send, Bot } from "lucide-react";
 import { cn } from "@/utils/cn";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
 import { portfolioData } from "@/data/portfolio";
 
 export default function Chatbot() {
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState<{ role: 'user' | 'ai', text: string }[]>([
-        { role: 'ai', text: "Hello! I'm Satyam's AI Assistant. Ask me anything about his work, skills, or experience!" }
+        { role: 'ai', text: "Hello! Ask me about Satyam's work, skills, projects, education or contact details." }
     ]);
     const [input, setInput] = useState("");
-    const chatRef = useRef(null);
     const messagesEndRef = useRef<HTMLDivElement>(null);
 
     const toggleChat = () => setIsOpen(!isOpen);
 
     useEffect(() => {
-        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+        if (messages.length > 1) {
+            messagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
     }, [messages]);
 
     const handleSend = () => {
@@ -29,53 +28,57 @@ export default function Chatbot() {
         setMessages(prev => [...prev, { role: 'user', text: userMsg }]);
         setInput("");
 
-        // Simulate AI response
+        // Answer after a short pause
         setTimeout(() => {
             const response = generateResponse(userMsg);
             setMessages(prev => [...prev, { role: 'ai', text: response }]);
-        }, 1000);
+        }, 500);
     };
 
     const generateResponse = (message: string): string => {
-        const msg = message.toLowerCase();
+        const { personal, skills, projects, experience, education } = portfolioData;
+        // Matches the start of whole words, so "hi" is not found inside "which" or "his".
+        const asks = (...words: string[]) => new RegExp(`\\b(${words.join("|")})`, "i").test(message);
 
-        // Greetings
-        if (msg.includes("hi") || msg.includes("hello") || msg.includes("hey")) {
-            return "Hello! I'm Satyam's AI assistant. How can I help you today?";
+        if (asks("contact", "e-?mail", "phone", "hire", "hiring", "call", "reach", "number")) {
+            return `You can email Satyam at ${personal.email} or call ${personal.phone}.`;
         }
 
-        // About
-        if (msg.includes("about") || msg.includes("who is") || msg.includes("satyam")) {
-            return portfolioData.personal.about;
+        if (asks("resume", "cv\\b")) {
+            return "Use the Download CV button in the About section to get his resume.";
         }
 
-        // Skills
-        if (msg.includes("skill") || msg.includes("stack") || msg.includes("technology")) {
-            const topSkills = portfolioData.skills.slice(0, 5).map(s => s.name).join(", ");
-            return `Satyam is proficient in ${topSkills}, and more. He specializes in the MERN stack.`;
+        if (asks("skill", "stack", "tech", "language", "tools?\\b")) {
+            return `Satyam works with ${skills.join(", ")}.`;
         }
 
-        // Projects
-        if (msg.includes("project") || msg.includes("work") || msg.includes("portfolio")) {
-            const projectNames = portfolioData.projects.map(p => p.title).join(", ");
-            return `Satyam has worked on several projects including: ${projectNames}. You can view them in the 'Work' section!`;
+        if (asks("project", "portfolio", "built", "apps?\\b", "websites?\\b")) {
+            return `Some of his projects: ${projects.map(p => p.title).join(", ")}. You can open them in the Work section.`;
         }
 
-        // Contact
-        if (msg.includes("contact") || msg.includes("email") || msg.includes("phone") || msg.includes("hire")) {
-            return `You can reach Satyam via email at ${portfolioData.personal.email} or phone at ${portfolioData.personal.phone}.`;
+        if (asks("educat", "degree", "study", "studied", "college", "university", "mca\\b", "bca\\b")) {
+            const latest = education[0];
+            return `Satyam completed his ${latest.degree} at ${latest.institution} (${latest.year}).`;
         }
 
-        // Education
-        if (msg.includes("education") || msg.includes("degree") || msg.includes("study") || msg.includes("college")) {
-            const latest = portfolioData.education[0];
-            return `Satyam is currently pursuing his ${latest.degree} from ${latest.institution} (${latest.year}).`;
+        if (asks("experience", "work", "jobs?\\b", "company", "freelanc", "intern")) {
+            return experience.map(e => `${e.role}, ${e.company} (${e.year})`).join(". ") + ".";
         }
 
-        // Default
-        return "I'm not sure about that, but I can tell you about Satyam's skills, projects, or how to contact him!";
+        if (asks("where", "location", "city", "based")) {
+            return `Satyam is based in ${personal.location}.`;
+        }
+
+        if (asks("about", "who", "satyam")) {
+            return personal.about;
+        }
+
+        if (asks("hi\\b", "hello", "hey\\b", "namaste")) {
+            return "Hello! What would you like to know about Satyam?";
+        }
+
+        return "I can only answer about Satyam's skills, projects, experience, education and contact details.";
     };
-
 
     return (
         <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
@@ -90,9 +93,9 @@ export default function Chatbot() {
                 <div className="bg-gradient-to-r from-cyan-600 to-blue-600 p-4 flex justify-between items-center">
                     <div className="flex items-center gap-2 text-white font-bold">
                         <Bot size={20} />
-                        <span>Satyam AI</span>
+                        <span>Ask about Satyam</span>
                     </div>
-                    <button onClick={toggleChat} className="text-white/80 hover:text-white">
+                    <button onClick={toggleChat} aria-label="Close chat" className="text-white/80 hover:text-white">
                         <X size={18} />
                     </button>
                 </div>
@@ -123,11 +126,13 @@ export default function Chatbot() {
                         onChange={(e) => setInput(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && handleSend()}
                         placeholder="Ask something..."
+                        aria-label="Your question"
                         className="flex-1 bg-zinc-900 border border-zinc-700 rounded-md px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500"
                     />
                     <button
                         onClick={handleSend}
                         className="bg-cyan-600 hover:bg-cyan-500 text-white p-2 rounded-md transition-colors"
+                        aria-label="Send"
                         disabled={!input.trim()}
                     >
                         <Send size={18} />
@@ -138,6 +143,7 @@ export default function Chatbot() {
             {/* Trigger Button */}
             <button
                 onClick={toggleChat}
+                aria-label={isOpen ? "Close chat" : "Open chat"}
                 className="w-14 h-14 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full flex items-center justify-center text-white shadow-lg hover:scale-110 transition-transform duration-300 group"
             >
                 <MessageCircle size={28} className={cn("transition-all duration-300", isOpen ? "rotate-90 scale-0 opacity-0 absolute" : "scale-100 opacity-100")} />

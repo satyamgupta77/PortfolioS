@@ -6,6 +6,8 @@ import { useGSAP } from "@gsap/react";
 import { ArrowDown } from "lucide-react";
 import Link from "next/link";
 
+const titles = ["Full Stack Developer", "Mobile App Developer"];
+
 export default function Hero() {
     const containerRef = useRef(null);
     const firstNameRef = useRef(null);
@@ -14,7 +16,6 @@ export default function Hero() {
     const buttonsRef = useRef(null);
 
     const [titleIndex, setTitleIndex] = useState(0);
-    const titles = ["Full Stack Developer", "Mobile Application Developer"];
 
     useEffect(() => {
         const interval = setInterval(() => {
@@ -88,17 +89,16 @@ export default function Hero() {
                     </h2>
                 </div>
                 <h1 className="text-6xl md:text-9xl font-bold tracking-tighter mb-8 bg-transparent">
-                    <div className="overflow-hidden">
+                    <span className="block overflow-hidden">
                         <span ref={firstNameRef} className="inline-block text-white">SATYAM</span>
-                    </div>
-                    <div className="overflow-hidden">
+                    </span>
+                    <span className="block overflow-hidden">
                         <span ref={lastNameRef} className="inline-block text-gray-400">GUPTA</span>
-                    </div>
+                    </span>
                 </h1>
 
                 <p className="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-                    Crafting exceptional digital experiences that converge <span className="text-white">innovation</span> with <span className="text-white">performance</span>.
-                    Specializing in next-generation web technologies and immersive user interfaces.
+                    I build web platforms with <span className="text-white">Next.js</span> and <span className="text-white">Node.js</span>, and mobile apps with <span className="text-white">React Native</span>, from the database to the live release.
                 </p>
 
                 <div ref={buttonsRef} className="flex flex-col md:flex-row gap-6 justify-center items-center">

@@ -54,7 +54,12 @@ export default function Contact() {
         e.preventDefault();
         if (!formData.name || !formData.email || !formData.message) return;
 
-        const mailtoLink = `mailto:forsatyam2018@gmail.com?subject=Portfolio Contact from ${formData.name}&body=Name: ${formData.name}%0D%0AEmail: ${formData.email}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`;
+        const subject = encodeURIComponent(`Portfolio message from ${formData.name}`);
+        const body = encodeURIComponent(`${formData.message}
+
+Name: ${formData.name}
+Email: ${formData.email}`);
+        const mailtoLink = `mailto:${portfolioData.personal.email}?subject=${subject}&body=${body}`;
 
         window.location.href = mailtoLink;
     };
@@ -108,9 +113,10 @@ export default function Contact() {
                 <div ref={formRef} className="w-full md:w-1/2 relative z-20">
                     <form className="flex flex-col gap-6 bg-zinc-900/50 p-8 rounded-2xl border border-zinc-800 backdrop-blur-sm" onSubmit={handleSendMessage}>
                         <div className="flex flex-col gap-2">
-                            <label className="text-sm font-medium text-gray-400">Name</label>
+                            <label htmlFor="contact-name" className="text-sm font-medium text-gray-400">Name</label>
                             <input
                                 type="text"
+                                id="contact-name"
                                 name="name"
                                 value={formData.name}
                                 onChange={handleChange}
@@ -120,9 +126,10 @@ export default function Contact() {
                             />
                         </div>
                         <div className="flex flex-col gap-2">
-                            <label className="text-sm font-medium text-gray-400">Email</label>
+                            <label htmlFor="contact-email" className="text-sm font-medium text-gray-400">Email</label>
                             <input
                                 type="email"
+                                id="contact-email"
                                 name="email"
                                 value={formData.email}
                                 onChange={handleChange}
@@ -132,8 +139,9 @@ export default function Contact() {
                             />
                         </div>
                         <div className="flex flex-col gap-2">
-                            <label className="text-sm font-medium text-gray-400">Message</label>
+                            <label htmlFor="contact-message" className="text-sm font-medium text-gray-400">Message</label>
                             <textarea
+                                id="contact-message"
                                 name="message"
                                 rows={4}
                                 value={formData.message}
@@ -150,6 +158,7 @@ export default function Contact() {
                         >
                             Send Message <Send size={18} />
                         </button>
+                        <p className="text-sm text-gray-500 text-center">Send opens your email app with this message filled in.</p>
                     </form>
                 </div>
             </div>

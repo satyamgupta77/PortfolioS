@@ -1,13 +1,11 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { cn } from "@/utils/cn";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-    { name: "Home", href: "/" },
+    { name: "Home", href: "#home" },
     { name: "About", href: "#about" },
     { name: "Education", href: "#education" },
     { name: "Experience", href: "#experience" },
@@ -19,8 +17,6 @@ const navLinks = [
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
-    const navRef = useRef(null);
-    const linksRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -30,21 +26,9 @@ export default function Navbar() {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
-    /* GSAP animation removed to prevent disappearing issues
-    useGSAP(() => {
-        gsap.from(navRef.current, {
-            y: -100,
-            opacity: 0,
-            duration: 1,
-            ease: "power4.out",
-            delay: 0.5,
-        });
-    }, { scope: navRef });
-    */
-
     return (
+        <>
         <nav
-            ref={navRef}
             className={cn(
                 "fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 py-4 flex justify-between items-center",
                 scrolled
@@ -59,7 +43,7 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Links */}
-            <div className="hidden md:flex gap-8 items-center" ref={linksRef}>
+            <div className="hidden md:flex gap-8 items-center">
                 {navLinks.map((link) => (
                     <Link
                         key={link.name}
@@ -79,19 +63,23 @@ export default function Navbar() {
             {/* Mobile Toggle */}
             <button
                 className="md:hidden text-white hover:text-cyan-400 transition-colors"
+                aria-label={isOpen ? "Close menu" : "Open menu"}
+                aria-expanded={isOpen}
                 onClick={() => setIsOpen(!isOpen)}
             >
                 {isOpen ? <X /> : <Menu />}
             </button>
 
-            {/* Mobile Menu */}
+        </nav>
+
+            {/* Mobile menu: kept outside <nav>, whose blur would trap a fixed element inside the bar */}
             <div
                 className={cn(
                     "fixed inset-0 bg-black/95 backdrop-blur-xl z-40 flex flex-col items-center justify-center gap-8 transition-all duration-500 md:hidden",
                     isOpen ? "translate-x-0 opacity-100 visible" : "translate-x-full opacity-0 invisible"
                 )}
             >
-                {navLinks.map((link, i) => (
+                {navLinks.map((link) => (
                     <Link
                         key={link.name}
                         href={link.href}
@@ -102,6 +90,6 @@ export default function Navbar() {
                     </Link>
                 ))}
             </div>
-        </nav>
+        </>
     );
 }

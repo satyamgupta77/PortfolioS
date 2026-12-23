@@ -1,16 +1,6 @@
-"use client";
+import { ReactNode } from "react";
 
-import { ReactNode, useEffect } from "react";
-import Lenis from "lenis";
-
-// Lenis disabled temporarily to fix scroll issues
+// Smooth scrolling is handled in globals.css with `scroll-behavior: smooth`.
 export default function SmoothScroll({ children }: { children: ReactNode }) {
-    /* 
-    // Lenis implementation commented out
-    useEffect(() => {
-        const lenis = new Lenis(...);
-        ...
-    }, []);
-    */
     return <>{children}</>;
 }

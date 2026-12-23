@@ -50,12 +50,12 @@ export default function About() {
                 {/* Image Section */}
                 <div className="w-full md:w-1/3 relative group">
                     <div className="relative rounded-2xl overflow-hidden border border-zinc-700 shadow-2xl">
-                        {/* Placeholder for the professional image */}
                         <div className="aspect-[3/4] bg-zinc-800 relative">
                             <Image
                                 src="/assets/satyam.jpeg"
                                 alt="Satyam Gupta"
                                 fill
+                                sizes="(min-width: 768px) 33vw, 100vw"
                                 className="object-cover transition-transform duration-700 group-hover:scale-110"
                             />
                             {/* Overlay gradient for professional look */}
@@ -70,9 +70,9 @@ export default function About() {
                 <div className="w-full md:w-2/3">
                     <div ref={textRef} className="bg-zinc-900/50 backdrop-blur-md border border-zinc-800 p-8 md:p-10 rounded-3xl hover:border-purple-500/30 transition-all duration-500 shadow-xl group">
                         <p className="text-xl text-gray-300 leading-relaxed mb-8">
-                            I am a dedicated Full Stack & <span className="text-green-400 font-bold">Mobile Application Developer</span> with expertise in <span className="text-cyan-400 font-bold">React Native</span> and modern web technologies. I specialize in building high-performance mobile apps and responsive websites.
+                            I am a <span className="text-cyan-400 font-bold">Full Stack Developer</span> at <span className="text-purple-400">Geecon Systems Pvt. Ltd.</span> in Mumbai. I build web platforms with Next.js and Node.js, and <span className="text-green-400 font-bold">mobile apps</span> with React Native.
                             <br /><br />
-                            I am committed to solving complex technical challenges through clean code and immersive design. With intensive training at <span className="text-purple-400">GVI Centre of Excellence</span> and diverse freelance experience, I deliver robust digital solutions.
+                            My work covers the whole path of a product: database, API, interface, payments and release. I have also worked as a freelancer since 2023, with clients in India and the UK.
                         </p>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm text-gray-400 mb-8">

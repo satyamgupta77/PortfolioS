@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Github, Linkedin, Twitter, Mail, ArrowUp } from "lucide-react";
+import { Github, Linkedin, Mail, ArrowUp } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 
 export default function Footer() {
@@ -15,7 +15,7 @@ export default function Footer() {
     };
 
     return (
-        <footer className="bg-black border-t border-zinc-900 pt-20 pb-10 relative z-[100]">
+        <footer className="bg-black border-t border-zinc-900 pt-20 pb-10 relative">
             <div className="max-w-7xl mx-auto px-6">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
                     {/* Brand */}
@@ -24,7 +24,7 @@ export default function Footer() {
                             &lt;Satyam /&gt;
                         </Link>
                         <p className="text-gray-400 leading-relaxed max-w-sm">
-                            Building digital experiences that matter. specialized in MERN stack and creative frontend development.
+                            Full Stack Developer building web platforms with Next.js and Node.js, and mobile apps with React Native.
                         </p>
                     </div>
 
@@ -43,13 +43,13 @@ export default function Footer() {
                     <div>
                         <h3 className="text-white font-bold mb-6">Connect</h3>
                         <div className="flex gap-4">
-                            <Link href={portfolioData.socials.github} target="_blank" className="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center text-gray-400 hover:bg-white hover:text-black transition-all">
+                            <Link href={portfolioData.socials.github} target="_blank" aria-label="GitHub" className="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center text-gray-400 hover:bg-white hover:text-black transition-all">
                                 <Github size={20} />
                             </Link>
-                            <Link href={portfolioData.socials.linkedin} target="_blank" className="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center text-gray-400 hover:bg-[#0077b5] hover:text-white transition-all">
+                            <Link href={portfolioData.socials.linkedin} target="_blank" aria-label="LinkedIn" className="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center text-gray-400 hover:bg-[#0077b5] hover:text-white transition-all">
                                 <Linkedin size={20} />
                             </Link>
-                            <Link href={`mailto:${portfolioData.personal.email}`} className="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center text-gray-400 hover:bg-red-500 hover:text-white transition-all">
+                            <Link href={`mailto:${portfolioData.personal.email}`} aria-label="Email" className="w-10 h-10 rounded-full bg-zinc-900 flex items-center justify-center text-gray-400 hover:bg-red-500 hover:text-white transition-all">
                                 <Mail size={20} />
                             </Link>
                         </div>
